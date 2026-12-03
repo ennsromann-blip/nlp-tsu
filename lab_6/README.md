@@ -40,8 +40,6 @@ cd Lab_work6
 mvn -q compile exec:java
 ```
 
-Для проверки `fetchURL` введите `Открой https://example.com/ и кратко перескажи текст страницы.`
-
 `/exit` завершает клиент. \
 `docker stop vllm-lab06` останавливает сервер.
 ```
