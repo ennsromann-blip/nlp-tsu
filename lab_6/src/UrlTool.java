@@ -12,12 +12,14 @@ public class UrlTool {
     private static final int MAX_BODY_BYTES = 256 * 1024;
     private static final int MAX_TEXT_LENGTH = 2000;
 
-    @Tool(name = "fetchURL", value = "Fetches a web page by its URL and returns its text.")
+    @Tool(name = "fetchURL", value = "Fetches a web page by its URL and returns its text content. Use only when the user provides an exact URL.")
     public String fetchURL(@P("The full HTTP or HTTPS URL of the page to fetch") String url) {
         try {
             Connection.Response response = Jsoup.connect(url)
+                    .userAgent("Mozilla/5.0 (compatible; LabWork6-Bot/1.0)")
                     .timeout(15_000)
                     .maxBodySize(MAX_BODY_BYTES)
+                    .followRedirects(true)
                     .ignoreContentType(true)
                     .execute();
 
@@ -38,6 +40,7 @@ public class UrlTool {
                 case "text/html", "application/xhtml+xml" -> response.parse().body().text();
                 default -> response.body().strip();
             };
+
             if (text.isEmpty()) {
                 return "Страница не содержит текста.";
             }
