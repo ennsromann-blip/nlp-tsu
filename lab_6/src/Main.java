@@ -26,9 +26,11 @@ public class Main {
                 .timeout(Duration.ofMinutes(3))
                 .temperature(0.0)
                 .maxTokens(512)
+                .logRequests(true)
+                .logResponses(true)
                 .build();
 
-        ChatMemory chatMemory = MessageWindowChatMemory.withMaxMessages(10);
+        ChatMemory chatMemory = MessageWindowChatMemory.withMaxMessages(8);
         Agent agent = AiServices.builder(Agent.class)
                 .chatModel(model)
                 .chatMemory(chatMemory)
@@ -36,7 +38,7 @@ public class Main {
                 .maxToolCallingRoundTrips(3)
                 .build();
 
-        System.out.println("Чат с Qwen. Для выхода введите /exit.");
+        System.out.println("Чат с Qwen (локальный vLLM). Для выхода введите /exit.");
         try (Scanner input = new Scanner(System.in, StandardCharsets.UTF_8)) {
             while (true) {
                 System.out.print("Вы: ");
@@ -57,6 +59,7 @@ public class Main {
                     System.out.println("Qwen: " + agent.chat(message));
                 } catch (RuntimeException e) {
                     System.err.println("Ошибка запроса к vLLM: " + e.getMessage());
+                    e.printStackTrace(System.err);
                 }
             }
         }
